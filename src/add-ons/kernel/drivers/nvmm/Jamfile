@@ -1,0 +1,27 @@
+SubDir HAIKU_TOP src add-ons kernel drivers nvmm ; 
+
+UsePrivateKernelHeaders ;
+SubDirHdrs $(HAIKU_TOP) src system kernel device_manager ;
+SubDirSysHdrs $(HAIKU_TOP) headers compatibility bsd ;
+SubDirSysHdrs $(HAIKU_TOP) src add-ons kernel drivers nvmm ;
+SubDirSysHdrs $(HAIKU_TOP) src add-ons kernel drivers nvmm compat ;
+
+UseHeaders [ FDirName $(SUBDIR) ] : true ;
+
+SEARCH_SOURCE += [ FDirName $(SUBDIR) dev nvmm ] ;
+SEARCH_SOURCE += [ FDirName $(SUBDIR) dev nvmm x86 ] ;
+SEARCH_SOURCE += [ FDirName $(SUBDIR) compat ] ;
+
+KernelAddon nvmm :
+	nvmm.cpp
+	nvmm.c
+	nvmm_haiku.cpp
+	#nvmm_x86_svm.c
+	#nvmm_x86_vmx.c
+	#nvmm_x86.c
+	#nvmm_x86_svmfunc.S
+	#nvmm_x86_vmxfunc.S
+	;
+
+
+

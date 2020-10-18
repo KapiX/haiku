@@ -14,6 +14,7 @@
 
 
 #define __FBSDID(x)
+#define __KERNEL_RCSID(x, y)
 #define __unused
 
 #define __printflike(a, b)	__attribute__ ((format (__printf__, (a), (b))))
