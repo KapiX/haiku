@@ -20,5 +20,5 @@ BuildPlatformMain <build>package :
 	PackageWritingUtils.cpp
 
 	:
-	libpackage_build.so $(HOST_LIBBE) $(HOST_LIBSUPC++)
+	libpackage_build.so $(HOST_LIBBE) $(HOST_LIBSTDC++) $(HOST_LIBSUPC++)
 ;

@@ -1,13 +1,18 @@
 SubDir HAIKU_TOP src libs libnvmm ;
 
-UseHeaders [ FDirName $(HAIKU_TOP) headers libnvmm ] : true ;
+UsePrivateKernelHeaders ;
+UseHeaders [ FDirName $(HAIKU_TOP) headers libs libnvmm ] : true ;
+UseHeaders [ FDirName $(HAIKU_TOP) headers compatibility bsd ] : true ;
+UseHeaders [ FDirName $(HAIKU_TOP) src add-ons kernel drivers nvmm ] : true ;
+UseHeaders [ FDirName $(HAIKU_TOP) src add-ons kernel drivers nvmm compat ] : true ;
 
 local architectureObject ;
 for architectureObject in [ MultiArchSubDirSetup ] {
 	on $(architectureObject) {
 		SharedLibrary [ MultiArchDefaultGristFiles libnvmm.so ] :
 			libnvmm.c
-			#libnvmm_x86.c
+			:
+			bsd
 			;
 	}
 }

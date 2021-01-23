@@ -64,14 +64,14 @@ AddNewDriversToPackage 				: wmi@x86,x86_64 ;
 AddNewDriversToPackage disk			: nvme_disk@x86,x86_64 ;
 AddNewDriversToPackage disk mmc		: mmc_disk ;
 AddNewDriversToPackage disk scsi	: scsi_cd scsi_disk ;
-AddNewDriversToPackage disk virtual : virtio_block ram_disk ;
+AddNewDriversToPackage disk virtual : virtio_block ram_disk  ;
 AddNewDriversToPackage power		: $(SYSTEM_ADD_ONS_DRIVERS_POWER) ;
 AddNewDriversToPackage sensor		: $(SYSTEM_ADD_ONS_DRIVERS_SENSOR) ;
 AddNewDriversToPackage network		: virtio_net ;
 #AddNewDriversToPackage display		: display_adapter@x86 ;
 
 # legacy drivers
-AddDriversToPackage					: console dprintf null <driver>tty usb_modeswitch zero ;
+AddDriversToPackage					: nvmm@x86,x86_64 console dprintf null <driver>tty usb_modeswitch zero ;
 AddDriversToPackage audio hmulti	: $(SYSTEM_ADD_ONS_DRIVERS_AUDIO) ;
 AddDriversToPackage audio old		: $(SYSTEM_ADD_ONS_DRIVERS_AUDIO_OLD) ;
 AddDriversToPackage bluetooth h2	: $(SYSTEM_ADD_ONS_DRIVERS_BT_H2) ;

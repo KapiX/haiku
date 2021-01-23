@@ -21,6 +21,7 @@
 	((__BIT(MAX((__m), (__n)) + 1) - 1) ^ (__BIT(MIN((__m), (__n))) - 1))
 
 #define __CTASSERT(x)
+#define CTASSERT(x)
 
 #ifdef KDEBUG_LEVEL_2
 #define KASSERT(cond) do {	\
@@ -32,6 +33,7 @@
 } while (0)
 #endif
 
+#define __packed __attribute__((__packed__))
 #define __aligned(x) __attribute__((__aligned__(x)))
 #define __read_mostly
 #define __diagused

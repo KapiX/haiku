@@ -14,8 +14,8 @@ SEARCH_SOURCE += [ FDirName $(SUBDIR) compat ] ;
 
 KernelAddon nvmm :
 	nvmm.cpp
-	nvmm.c
-	nvmm_haiku.cpp
+	#nvmm.c
+	#nvmm_haiku.cpp
 	#nvmm_x86_svm.c
 	#nvmm_x86_vmx.c
 	#nvmm_x86.c

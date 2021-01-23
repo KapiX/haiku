@@ -135,6 +135,7 @@ extern const struct nvmm_impl nvmm_x86_svm;
 extern const struct nvmm_impl nvmm_x86_vmx;
 #endif
 
+#if 0
 static inline bool
 nvmm_return_needed(void)
 {
@@ -146,5 +147,12 @@ nvmm_return_needed(void)
 	}
 	return false;
 }
+#else
+static inline bool
+nvmm_return_needed(void)
+{
+	return false;
+}
+#endif
 
 #endif /* _NVMM_INTERNAL_H_ */

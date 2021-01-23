@@ -221,6 +221,7 @@ struct xstate {
 	struct xsave_hi16_zmm xs_hi16_zmm;
 };
 
+#ifndef __HAIKU__
 /*
  * The following union is placed at the end of the pcb.
  * It is defined this way to separate the definitions and to
@@ -234,6 +235,7 @@ union savefpu {
 	struct xsave_header sv_xsave_hdr;
 #endif
 };
+#endif
 
 /*
  * 80387 control and status word bits

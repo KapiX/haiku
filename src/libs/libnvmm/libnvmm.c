@@ -39,7 +39,7 @@
 #include <sys/ioctl.h>
 #include <sys/mman.h>
 #include <sys/queue.h>
-#include <machine/vmparam.h>
+//#include <machine/vmparam.h>
 
 #include "nvmm.h"
 

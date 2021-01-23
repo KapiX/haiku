@@ -59,6 +59,7 @@ AddHeaderDirectoryToPackage config ;
 AddHeaderDirectoryToPackage glibc ;
 AddHeaderDirectoryToPackage libs alm ;
 AddHeaderDirectoryToPackage libs glut GL ;
+AddHeaderDirectoryToPackage libs libnvmm ;
 AddHeaderDirectoryToPackage os ;
 AddHeaderDirectoryToPackage posix ;
 
