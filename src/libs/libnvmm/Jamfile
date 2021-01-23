@@ -1,0 +1,13 @@
+SubDir HAIKU_TOP src libs libnvmm ;
+
+UseHeaders [ FDirName $(HAIKU_TOP) headers libnvmm ] : true ;
+
+local architectureObject ;
+for architectureObject in [ MultiArchSubDirSetup ] {
+	on $(architectureObject) {
+		SharedLibrary [ MultiArchDefaultGristFiles libnvmm.so ] :
+			libnvmm.c
+			#libnvmm_x86.c
+			;
+	}
+}
