@@ -39,7 +39,7 @@
 #include <sys/ioctl.h>
 #include <sys/mman.h>
 #include <sys/queue.h>
-//#include <machine/vmparam.h>
+#include <machine/vmparam.h>
 
 #include "nvmm.h"
 
@@ -154,6 +154,9 @@ __area_remove_all(struct nvmm_machine *mach)
 }
 
 /* -------------------------------------------------------------------------- */
+
+#define EPROGMISMATCH 75
+#define MAP_FILE 0
 
 int
 nvmm_init(void)

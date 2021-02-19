@@ -12,7 +12,7 @@ for architectureObject in [ MultiArchSubDirSetup ] {
 		SharedLibrary [ MultiArchDefaultGristFiles libnvmm.so ] :
 			libnvmm.c
 			:
-			bsd
+			libbsd.so
 			;
 	}
 }
