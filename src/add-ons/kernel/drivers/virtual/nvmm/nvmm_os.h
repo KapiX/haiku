@@ -56,6 +56,13 @@
 #include <vm/pmap.h> /* pmap_ept_transform, pmap_npt_transform */
 #include <machine/cpu.h> /* hvm_break_wanted */
 #include <machine/cpufunc.h> /* ffsl, ffs, etc. */
+#elif defined(__HAIKU__)
+#include <lock.h>
+#include <kernel/OS.h>
+#include <vm/vm.h>
+#include <vm/vm_page.h>
+#include <sys/param.h>
+#include <sys/cdefs.h>
 #endif
 
 /* Types. */
@@ -74,6 +81,16 @@ typedef vm_offset_t		vaddr_t;
 typedef vm_offset_t		voff_t;
 typedef vm_size_t		vsize_t;
 typedef vm_paddr_t		paddr_t;
+#elif defined(__HAIKU__)
+typedef void*		os_vmspace_t; // address_range
+typedef area_id	os_vmobj_t; // area
+typedef struct rw_lock		os_rwl_t;
+typedef struct mutex		os_mtx_t;
+/* A few standard types. */
+typedef generic_addr_t		vaddr_t;
+typedef off_t		voff_t;
+typedef generic_size_t		vsize_t;
+typedef phys_addr_t		paddr_t;
 #endif
 
 /* Attributes. */
@@ -89,7 +106,7 @@ typedef vm_paddr_t		paddr_t;
 #endif
 
 /* Bitops. */
-#if defined(__NetBSD__)
+#if defined(__NetBSD__) || defined(__HAIKU__)
 #include <sys/bitops.h>
 #elif defined(__DragonFly__)
 #include <sys/bitops.h>
@@ -105,6 +122,9 @@ typedef vm_paddr_t		paddr_t;
 #if defined(__NetBSD__) || defined(__DragonFly__)
 #define os_kernel_map		kernel_map
 #define os_curproc_map		&curproc->p_vmspace->vm_map
+#elif defined(__HAIKU__)
+#define os_kernel_map		B_SYSTEM_TEAM
+#define os_curproc_map		B_CURRENT_TEAM
 #endif
 
 /* R/W locks. */
@@ -120,6 +140,13 @@ typedef vm_paddr_t		paddr_t;
 #define os_rwl_destroy(lock)	lockuninit(lock)
 #define os_rwl_rlock(lock)	lockmgr(lock, LK_SHARED);
 #define os_rwl_wlock(lock)	lockmgr(lock, LK_EXCLUSIVE);
+#define os_rwl_unlock(lock)	lockmgr(lock, LK_RELEASE)
+#define os_rwl_wheld(lock)	(lockstatus(lock, curthread) == LK_EXCLUSIVE)
+#elif defined(__HAIKU__)
+#define os_rwl_init(lock)	rw_lock_init(lock, "nvmm rw_lock")
+#define os_rwl_destroy(lock)	rw_lock_destroy(lock)
+#define os_rwl_rlock(lock)	rw_lock_read_lock(lock);
+#define os_rwl_wlock(lock)	rw_lock_write_lock(lock);
 #define os_rwl_unlock(lock)	lockmgr(lock, LK_RELEASE)
 #define os_rwl_wheld(lock)	(lockstatus(lock, curthread) == LK_EXCLUSIVE)
 #endif

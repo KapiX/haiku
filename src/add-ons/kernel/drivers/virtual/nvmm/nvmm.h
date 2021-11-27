@@ -36,6 +36,10 @@
 #include <stdbool.h>
 #endif
 
+#ifdef __HAIKU__
+#include <SupportDefs.h>
+#endif
+
 typedef uint64_t	gpaddr_t;
 typedef uint64_t	gvaddr_t;
 
@@ -52,6 +56,8 @@ typedef uint32_t	nvmm_cpuid_t;
 #include <dev/nvmm/x86/nvmm_x86.h>
 #elif defined(__DragonFly__)
 #include <dev/virtual/nvmm/x86/nvmm_x86.h>
+#elif defined(__HAIKU__)
+#include "x86/nvmm_x86.h"
 #endif
 #endif /* __x86_64__ */
 
